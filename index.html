@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국외대 교육대학원 졸업 서류 제출 가이드</title>
+    <style>
+        :root {
+            --primary: #003876;
+            --primary-soft: #eef4fb;
+            --accent: #b48a2d;
+            --bg: #f6f8fb;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #5b6b82;
+            --border: #dbe3ee;
+            --warn-bg: #fff9eb;
+            --warn-border: #e7c675;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 32px 18px 60px;
+        }
+
+        .wrap { max-width: 860px; margin: 0 auto; }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0b5394 100%);
+            color: #fff;
+            border-radius: 14px;
+            padding: 28px 26px;
+            margin-bottom: 20px;
+        }
+
+        header h1 { font-size: 1.55rem; margin-bottom: 6px; }
+        header p { font-size: 0.94rem; opacity: 0.92; }
+
+        .top-alert {
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+        }
+
+        .top-alert strong { color: #7c580c; }
+        .top-alert ul { margin: 8px 0 0 18px; }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .step-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .opt-btn {
+            padding: 10px 15px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--text);
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .opt-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .badge {
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .doc-list { list-style: none; display: grid; gap: 10px; margin-bottom: 16px; }
+        .doc-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 15px;
+            background: #fcfdff;
+        }
+
+        .doc-item .meta { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+        .checklist { display: grid; gap: 10px; margin: 12px 0 18px; }
+        .check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.93rem;
+            cursor: pointer;
+        }
+
+        .check-row input { margin-top: 4px; transform: scale(1.15); }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .btn-link, .btn-submit {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 0.93rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-link { background: var(--primary-soft); color: var(--primary); }
+        .btn-submit { background: var(--primary); color: #fff; }
+        .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        .notice-note {
+            margin-top: 10px;
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <h1>교육대학원 졸업 · 논문(대체) 서류 안내</h1>
+        <p>학기·트랙을 선택하면 필요한 서류만 확인하고, 사전 체크 후 접수 화면으로 이동합니다.</p>
+    </header>
+
+    <div class="top-alert">
+        <strong>문의 전 1분 확인 (반복 문의 TOP 3)</strong>
+        <ul>
+            <li>전공별 허용 트랙(논문 / 연구보고서 / 추가학점이수)이 다릅니다.</li>
+            <li>지도비·심사비 납부 증빙 및 주임교수 서명 누락 여부를 먼저 확인해 주세요.</li>
+            <li>최종 제출 기한·서식·계좌 안내는 각 공지 원문을 기준으로 반영해 주세요.</li>
+        </ul>
+    </div>
+
+    <section class="panel">
+        <div class="step-title">1. 학기 선택</div>
+        <div class="btn-group" id="stageGroup">
+            <button class="opt-btn active" data-stage="4">4학기생</button>
+            <button class="opt-btn" data-stage="5plus">5학기 이상 / 수료생</button>
+        </div>
+
+        <div class="step-title">2. 트랙 선택</div>
+        <div class="btn-group" id="trackGroup">
+            <button class="opt-btn active" data-track="thesis">석사학위논문</button>
+            <button class="opt-btn" data-track="report">연구보고서</button>
+            <button class="opt-btn" data-track="credit">추가학점이수</button>
+        </div>
+
+        <div id="resultBox"></div>
+    </section>
+
+    <section class="panel">
+        <div class="step-title">3. 제출 전 필수 확인 (체크해야 접수 버튼 활성화)</div>
+        <div class="checklist">
+            <label class="check-row">
+                <input type="checkbox" class="req-check">
+                <span>본인 전공에서 해당 트랙이 허용되는지 확인했습니다.</span>
+            </label>
+            <label class="check-row">
+                <input type="checkbox" class="req-check">
+                <span>주임교수·지도교수 서명 및 원본/날인 요건(해당 시)을 확인했습니다.</span>
+            </label>
+            <label class="check-row">
+                <input type="checkbox" class="req-check">
+                <span>지도비·심사비 납부 여부 및 수료 시점 학점(전공·교직) 요건을 확인했습니다.</span>
+            </label>
+        </div>
+
+        <div class="actions">
+            <a id="noticeLink" class="btn-link" href="#" target="_blank" rel="noopener">해당 공지 원문 열기</a>
+            <!-- TODO: Google Form 또는 교내 접수 링크로 교체하세요 -->
+            <button id="goSubmitBtn" class="btn-submit" disabled>제출 폼으로 이동</button>
+        </div>
+        <div class="notice-note">
+            ※ 원본 직인 서류·진단서·납부 증빙은 교내 안내에 따라 별도 접수(방문/우편/지정 창구)가 필요할 수 있습니다.
+        </div>
+    </section>
+</div>
+
+<script>
+    const DATA = {
+        thesis: {
+            label: '석사학위논문',
+            noticeUrl: 'https://dep.hufs.ac.kr/gse/7755/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZ3NlJTJGMTM4NCUyRjI2Mzg5MyUyRmFydGNsVmlldy5kbyUzRnBhZ2UlM0QxJTI2c3JjaENvbHVtbiUzRCUyNnNyY2hXcmQlM0QlMjZiYnNDbFNlcSUzRCUyNmJic09wZW5XcmRTZXElM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2aXNWaWV3TWluZSUzRGZhbHNlJTI2cGFzc3dvcmQlM0QlMjY%3D',
+            formUrl: '#TODO-THESIS-FORM',
+            '4': [
+                { name: '논문지도신청서(지도교수 선정)', desc: '4학기 초 지도교수 배정 및 제출', channel: '공지 기준 제출 (TODO)' },
+                { name: '지도비 납부 관련 안내 확인', desc: '공지 내 기한·금액·증빙 요건 대조', channel: '공지 기준 확인 (TODO)' }
+            ],
+            '5plus': [
+                { name: '논문제출신고서 / 논문제출승인서', desc: '심사 대상 단계별 서류 및 지도확인서 확인', channel: '공지 기준 제출 (TODO)' },
+                { name: '표절검사 확인서 · 도서관 제출확인서', desc: '심사 완료 및 최종 제출 단계 서류', channel: '공지 기준 제출 (TODO)' }
+            ]
+        },
+        report: {
+            label: '연구보고서',
+            noticeUrl: 'https://dep.hufs.ac.kr/gse/7755/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZ3NlJTJGMTM4NCUyRjI2MzkwNiUyRmFydGNsVmlldy5kbyUzRnBhZ2UlM0QxJTI2c3JjaENvbHVtbiUzRCUyNnNyY2hXcmQlM0QlMjZiYnNDbFNlcSUzRCUyNmJic09wZW5XcmRTZXElM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2aXNWaWV3TWluZSUzRGZhbHNlJTI2cGFzc3dvcmQlM0QlMjY%3D',
+            formUrl: '#TODO-REPORT-FORM',
+            '4': [
+                { name: '연구보고서 신청서(지도교수 선정)', desc: '전공별 허용 여부 확인 후 제출(연구보고서 2학점 + 전공 4학점 추가이수)', channel: '공지 기준 제출 (TODO)' }
+            ],
+            '5plus': [
+                { name: '연구보고서 제출신고서 · 제출승인서', desc: '심사비 및 단계별 확인서 대조', channel: '공지 기준 제출 (TODO)' },
+                { name: '연구보고서 인쇄본(2부 등 공지 기준)', desc: '최종 심사 후 제출 부수 확인', channel: '공지 기준 제출 (TODO)' }
+            ]
+        },
+        credit: {
+            label: '추가학점이수',
+            noticeUrl: 'https://dep.hufs.ac.kr/gse/7755/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZ3NlJTJGMTM4NCUyRjI2MzkxMSUyRmFydGNsVmlldy5kbyUzRnBhZ2UlM0QxJTI2c3JjaENvbHVtbiUzRCUyNnNyY2hXcmQlM0QlMjZiYnNDbFNlcSUzRCUyNmJic09wZW5XcmRTZXElM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2aXNWaWV3TWluZSUzRGZhbHNlJTI2cGFzc3dvcmQlM0QlMjY%3D',
+            formUrl: '#TODO-CREDIT-FORM',
+            '4': [
+                { name: '논문대체 추가학점이수 신청서', desc: '전공주임교수 서명 후 제출(전공 6학점 추가이수 트랙, 별도 지도교수 미배정)', channel: '공지 기준 제출 (TODO)' }
+            ],
+            '5plus': [
+                { name: '이수 학점·수료 요건 점검', desc: '수료 시점 전공학점(26학점 트랙 등) 충족 여부 확인', channel: '교학처 확인 (TODO)' }
+            ]
+        }
+    };
+
+    let stage = '4';
+    let track = 'thesis';
+
+    const resultBox = document.getElementById('resultBox');
+    const noticeLink = document.getElementById('noticeLink');
+    const goSubmitBtn = document.getElementById('goSubmitBtn');
+    const checks = [...document.querySelectorAll('.req-check')];
+
+    function render() {
+        const t = DATA[track];
+        const docs = t[stage];
+        const stageLabel = stage === '4' ? '4학기생' : '5학기 이상 / 수료생';
+
+        noticeLink.href = t.noticeUrl;
+        resultBox.innerHTML = `
+            <div class="result-header">
+                <strong>${stageLabel} · ${t.label} 필수 확인 서류</strong>
+                <span class="badge">맞춤 안내</span>
+            </div>
+            <ul class="doc-list">
+                ${docs.map(d => `
+                    <li class="doc-item">
+                        <div><strong>${d.name}</strong></div>
+                        <div>${d.desc}</div>
+                        <div class="meta">접수 방식: ${d.channel}</div>
+                    </li>
+                `).join('')}
+            </ul>
+        `;
+    }
+
+    function bindGroup(id, setter) {
+        const group = document.getElementById(id);
+        group.addEventListener('click', (e) => {
+            const btn = e.target.closest('.opt-btn');
+            if (!btn) return;
+            group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            setter(btn.dataset.stage || btn.dataset.track);
+            render();
+        });
+    }
+
+    bindGroup('stageGroup', v => { stage = v; });
+    bindGroup('trackGroup', v => { track = v; });
+
+    function updateSubmitState() {
+        goSubmitBtn.disabled = !checks.every(c => c.checked);
+    }
+    checks.forEach(c => c.addEventListener('change', updateSubmitState));
+
+    goSubmitBtn.addEventListener('click', () => {
+        const url = DATA[track].formUrl;
+        if (url.startsWith('#TODO')) {
+            alert('코드 내 formUrl을 실제 Google Form 또는 교내 접수 링크로 교체해 주세요.');
+            return;
+        }
+        window.open(url, '_blank', 'noopener');
+    });
+
+    render();
+</script>
+</body>
+</html>
