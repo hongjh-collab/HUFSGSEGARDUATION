@@ -1,324 +1,103 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>한국외대 교육대학원 졸업 서류 제출 가이드</title>
-    <style>
-        :root {
-            --primary: #003876;
-            --primary-soft: #eef4fb;
-            --accent: #b48a2d;
-            --bg: #f6f8fb;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #5b6b82;
-            --border: #dbe3ee;
-            --warn-bg: #fff9eb;
-            --warn-border: #e7c675;
-        }
+<article style="max-width:848px;margin:0 auto;background:#ffffff;border:1px solid #dbe2ef;border-radius:18px;overflow:hidden;box-shadow:0 14px 38px rgba(10,42,99,0.13);font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1d2a44;line-height:1.65;letter-spacing:-0.01em;word-break:keep-all;">
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            padding: 32px 18px 60px;
-        }
-
-        .wrap { max-width: 860px; margin: 0 auto; }
-
-        header {
-            background: linear-gradient(135deg, var(--primary) 0%, #0b5394 100%);
-            color: #fff;
-            border-radius: 14px;
-            padding: 28px 26px;
-            margin-bottom: 20px;
-        }
-
-        header h1 { font-size: 1.55rem; margin-bottom: 6px; }
-        header p { font-size: 0.94rem; opacity: 0.92; }
-
-        .top-alert {
-            background: var(--warn-bg);
-            border: 1px solid var(--warn-border);
-            border-radius: 12px;
-            padding: 16px 20px;
-            margin-bottom: 20px;
-            font-size: 0.92rem;
-        }
-
-        .top-alert strong { color: #7c580c; }
-        .top-alert ul { margin: 8px 0 0 18px; }
-
-        .panel {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 18px;
-        }
-
-        .step-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 18px;
-        }
-
-        .opt-btn {
-            padding: 10px 15px;
-            border: 1.5px solid var(--border);
-            border-radius: 10px;
-            background: #fff;
-            color: var(--text);
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .opt-btn.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #fff;
-        }
-
-        .result-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-        }
-
-        .badge {
-            background: var(--primary-soft);
-            color: var(--primary);
-            font-size: 0.82rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-
-        .doc-list { list-style: none; display: grid; gap: 10px; margin-bottom: 16px; }
-        .doc-item {
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 13px 15px;
-            background: #fcfdff;
-        }
-
-        .doc-item .meta { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-
-        .checklist { display: grid; gap: 10px; margin: 12px 0 18px; }
-        .check-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 0.93rem;
-            cursor: pointer;
-        }
-
-        .check-row input { margin-top: 4px; transform: scale(1.15); }
-
-        .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-        .btn-link, .btn-submit {
-            display: inline-block;
-            text-decoration: none;
-            padding: 12px 18px;
-            border-radius: 10px;
-            font-size: 0.93rem;
-            font-weight: 700;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-link { background: var(--primary-soft); color: var(--primary); }
-        .btn-submit { background: var(--primary); color: #fff; }
-        .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
-
-        .notice-note {
-            margin-top: 10px;
-            font-size: 0.84rem;
-            color: var(--muted);
-        }
-    </style>
-</head>
-<body>
-<div class="wrap">
-    <header>
-        <h1>교육대학원 졸업 · 논문(대체) 서류 안내</h1>
-        <p>학기·트랙을 선택하면 필요한 서류만 확인하고, 사전 체크 후 접수 화면으로 이동합니다.</p>
-    </header>
-
-    <div class="top-alert">
-        <strong>문의 전 반드시 확인 (반복 문의 TOP 3)</strong>
-        <ul>
-            <li>전공별 허용 트랙(논문 / 연구보고서 / 추가학점이수)이 다릅니다.</li>
-            <li>지도비·심사비 납부 증빙 및 주임교수 서명 누락 여부를 먼저 확인해 주세요.</li>
-            <li>서류별 제출기한을 꼭 지켜주세요.</li>
-        </ul>
-    </div>
-
-    <section class="panel">
-        <div class="step-title">1. 학기 선택</div>
-        <div class="btn-group" id="stageGroup">
-            <button class="opt-btn active" data-stage="4">4학기생</button>
-            <button class="opt-btn" data-stage="5plus">5학기 이상 / 수료생</button>
-        </div>
-
-        <div class="step-title">2. 트랙 선택</div>
-        <div class="btn-group" id="trackGroup">
-            <button class="opt-btn active" data-track="thesis">석사학위논문</button>
-            <button class="opt-btn" data-track="report">연구보고서</button>
-            <button class="opt-btn" data-track="credit">추가학점이수</button>
-        </div>
-
-        <div id="resultBox"></div>
-    </section>
-
-    <section class="panel">
-        <div class="step-title">3. 제출 전 필수 확인 (체크해야 접수 버튼 활성화)</div>
-        <div class="checklist">
-            <label class="check-row">
-                <input type="checkbox" class="req-check">
-                <span>본인 전공에서 해당 트랙이 허용되는지 확인했습니다.</span>
-            </label>
-            <label class="check-row">
-                <input type="checkbox" class="req-check">
-                <span>주임교수·지도교수 서명 및 원본/날인 요건(해당 시)을 확인했습니다.</span>
-            </label>
-            <label class="check-row">
-                <input type="checkbox" class="req-check">
-                <span>지도비·심사비 납부 여부 및 수료 시점 학점(전공·교직) 요건을 확인했습니다.</span>
-            </label>
-        </div>
-
-        <div class="actions">
-            <a id="noticeLink" class="btn-link" href="#" target="_blank" rel="noopener">해당 공지 원문 열기</a>
-            <!-- TODO: Google Form 또는 교내 접수 링크로 교체하세요 -->
-            <button id="goSubmitBtn" class="btn-submit" disabled>제출 폼으로 이동</button>
-        </div>
-        <div class="notice-note">
-            ※ 원본 직인 서류·진단서·납부 증빙은 교내 안내에 따라 별도 접수(방문/우편/지정 창구)가 필요할 수 있습니다.
-        </div>
-    </section>
-</div>
-
-<script>
-    const DATA = {
-        thesis: {
-            label: '석사학위논문',
-            noticeUrl: 'https://dep.hufs.ac.kr/gse/7755/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZ3NlJTJGMTM4NCUyRjI2Mzg5MyUyRmFydGNsVmlldy5kbyUzRnBhZ2UlM0QxJTI2c3JjaENvbHVtbiUzRCUyNnNyY2hXcmQlM0QlMjZiYnNDbFNlcSUzRCUyNmJic09wZW5XcmRTZXElM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2aXNWaWV3TWluZSUzRGZhbHNlJTI2cGFzc3dvcmQlM0QlMjY%3D',
-            formUrl:https://docs.google.com/forms/d/e/1FAIpQLSc4Lr2-X8G9lEaG97Ve-MbI8D949rncBG-Yy7Ojqoosdj7PBQ/viewform?usp=header,
-            '4': [
-                { name: '논문지도신청서(지도교수 선정)', desc: '4학기 초 지도교수 배정 및 제출', channel: '공지 기준 제출 (TODO)' },
-                { name: '지도비 납부 관련 안내 확인', desc: '공지 내 기한·금액·증빙 요건 대조', channel: '공지 기준 확인 (TODO)' }
-            ],
-            '5plus': [
-                { name: '논문제출신고서 / 논문제출승인서', desc: '심사 대상 단계별 서류 및 지도확인서 확인', channel: '공지 기준 제출 (TODO)' },
-                { name: '표절검사 확인서 · 도서관 제출확인서', desc: '심사 완료 및 최종 제출 단계 서류', channel: '공지 기준 제출 (TODO)' }
-            ]
-        },
-        report: {
-            label: '연구보고서',
-            noticeUrl: 'https://dep.hufs.ac.kr/gse/7755/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZ3NlJTJGMTM4NCUyRjI2MzkwNiUyRmFydGNsVmlldy5kbyUzRnBhZ2UlM0QxJTI2c3JjaENvbHVtbiUzRCUyNnNyY2hXcmQlM0QlMjZiYnNDbFNlcSUzRCUyNmJic09wZW5XcmRTZXElM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2aXNWaWV3TWluZSUzRGZhbHNlJTI2cGFzc3dvcmQlM0QlMjY%3D',
-            formUrl:https://docs.google.com/forms/d/e/1FAIpQLSc4Lr2-X8G9lEaG97Ve-MbI8D949rncBG-Yy7Ojqoosdj7PBQ/viewform?usp=header,
-            '4': [
-                { name: '연구보고서 신청서(지도교수 선정)', desc: '전공별 허용 여부 확인 후 제출(연구보고서 2학점 + 전공 4학점 추가이수)', channel: '공지 기준 제출 (TODO)' }
-            ],
-            '5plus': [
-                { name: '연구보고서 제출신고서 · 제출승인서', desc: '심사비 및 단계별 확인서 대조', channel: '공지 기준 제출 (TODO)' },
-                { name: '연구보고서 인쇄본(2부 등 공지 기준)', desc: '최종 심사 후 제출 부수 확인', channel: '공지 기준 제출 (TODO)' }
-            ]
-        },
-        credit: {
-            label: '추가학점이수',
-            noticeUrl: 'https://dep.hufs.ac.kr/gse/7755/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZ3NlJTJGMTM4NCUyRjI2MzkxMSUyRmFydGNsVmlldy5kbyUzRnBhZ2UlM0QxJTI2c3JjaENvbHVtbiUzRCUyNnNyY2hXcmQlM0QlMjZiYnNDbFNlcSUzRCUyNmJic09wZW5XcmRTZXElM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2aXNWaWV3TWluZSUzRGZhbHNlJTI2cGFzc3dvcmQlM0QlMjY%3D',
-            formUrl:https://docs.google.com/forms/d/e/1FAIpQLSc4Lr2-X8G9lEaG97Ve-MbI8D949rncBG-Yy7Ojqoosdj7PBQ/viewform?usp=header,
-            '4': [
-                { name: '논문대체 추가학점이수 신청서', desc: '전공주임교수 서명 후 제출(전공 6학점 추가이수 트랙, 별도 지도교수 미배정)', channel: '공지 기준 제출 (TODO)' }
-            ],
-            '5plus': [
-                { name: '이수 학점·수료 요건 점검', desc: '수료 시점 전공학점(26학점 트랙 등) 충족 여부 확인', channel: '교학처 확인 (TODO)' }
-            ]
-        }
-    };
-
-    let stage = '4';
-    let track = 'thesis';
-
-    const resultBox = document.getElementById('resultBox');
-    const noticeLink = document.getElementById('noticeLink');
-    const goSubmitBtn = document.getElementById('goSubmitBtn');
-    const checks = [...document.querySelectorAll('.req-check')];
-
-    function render() {
-        const t = DATA[track];
-        const docs = t[stage];
-        const stageLabel = stage === '4' ? '4학기생' : '5학기 이상 / 수료생';
-
-        noticeLink.href = t.noticeUrl;
-        resultBox.innerHTML = `
-            <div class="result-header">
-                <strong>${stageLabel} · ${t.label} 필수 확인 서류</strong>
-                <span class="badge">맞춤 안내</span>
+        <!-- 헤더 -->
+        <header style="background:linear-gradient(135deg,#0a2a63 0%,#0d3579 62%,#14408c 100%);padding:34px 36px 30px;">
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="flex:0 0 auto;width:76px;height:76px;background:#ffffff;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 6px 18px rgba(0,0,0,0.22);">
+              <span style="font-size:15px;font-weight:800;color:#0a2a63;letter-spacing:0.06em;text-align:center;line-height:1.35;">HUFS<br><span style="font-size:11.5px;font-weight:700;color:#8a6d1f;letter-spacing:0.02em;">교육대학원</span></span>
             </div>
-            <ul class="doc-list">
-                ${docs.map(d => `
-                    <li class="doc-item">
-                        <div><strong>${d.name}</strong></div>
-                        <div>${d.desc}</div>
-                        <div class="meta">접수 방식: ${d.channel}</div>
-                    </li>
-                `).join('')}
+            <div style="flex:1 1 280px;min-width:0;">
+              <p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:0.14em;color:#d9b45b;">한국외국어대학교 교육대학원</p>
+              <h1 style="margin:0;font-size:27px;line-height:1.32;font-weight:800;color:#ffffff;letter-spacing:-0.02em;">졸업 서류 제출 방법 안내</h1>
+              <p style="margin:7px 0 0;font-size:15px;color:rgba(255,255,255,0.82);">논문 · 연구보고서 · 추가학점 이수</p>
+            </div>
+          </div>
+          <div style="height:3px;background:linear-gradient(90deg,#d9b45b,rgba(217,180,91,0));border-radius:2px;margin:24px 0 18px;"></div>
+          <p style="margin:0;font-size:16px;color:rgba(255,255,255,0.94);">안녕하세요, 교육대학원 교학처입니다.<br>논문·연구보고서·추가학점 이수 트랙 졸업 서류는 아래 구글 폼으로 제출해 주시기 바랍니다.</p>
+        </header>
+
+        <div style="padding:30px 36px 34px;">
+
+          <!-- 제출 폼 -->
+          <h2 style="margin:0 0 4px;font-size:20px;font-weight:800;color:#0a2a63;letter-spacing:-0.02em;"><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:#d9b45b;margin-right:9px;vertical-align:2px;"></span>제출 폼</h2>
+          <p style="margin:0 0 18px 18px;font-size:14.5px;color:#5a6a86;">해당하는 단계의 카드를 눌러 제출 폼으로 이동하세요.</p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:14px;">
+            <a class="form-card" href="https://docs.google.com/forms/d/e/1FAIpQLSe37J6Uw7KZ2_qPVqxPPJZ7NEfAClbR9ULfQJIWn4FcEHPQPA/viewform" target="_blank" rel="noopener" style="flex:1 1 300px;display:block;text-decoration:none;background:#f7f9fd;border:1.5px solid #dbe2ef;border-radius:14px;padding:20px 22px;box-shadow:0 3px 10px rgba(10,42,99,0.05);">
+              <span style="display:flex;align-items:center;gap:12px;">
+                <span style="flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#0a2a63;color:#d9b45b;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;">A</span>
+                <span style="font-size:18.5px;font-weight:800;color:#0a2a63;letter-spacing:-0.02em;">신청·신고</span>
+              </span>
+              <span style="display:block;margin:13px 0 0;font-size:15px;color:#33456b;"><strong style="color:#8a6d1f;">제출 기간</strong>&nbsp;&nbsp;9월 7일 ~ 10월 2일 24시</span>
+              <span class="go" style="display:inline-block;margin-top:15px;padding:8px 18px;border-radius:999px;background:#0a2a63;color:#ffffff;font-size:14px;font-weight:700;">제출하기&nbsp;→</span>
+            </a>
+
+            <a class="form-card" href="https://docs.google.com/forms/d/e/1FAIpQLSfsuJHnsChrzLRNX1PRbE8dth21F9X-fYMt2Op1bDQW76Wisg/viewform" target="_blank" rel="noopener" style="flex:1 1 300px;display:block;text-decoration:none;background:#f7f9fd;border:1.5px solid #dbe2ef;border-radius:14px;padding:20px 22px;box-shadow:0 3px 10px rgba(10,42,99,0.05);">
+              <span style="display:flex;align-items:center;gap:12px;">
+                <span style="flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#0a2a63;color:#d9b45b;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;">B</span>
+                <span style="font-size:18.5px;font-weight:800;color:#0a2a63;letter-spacing:-0.02em;">논문 중간·승인</span>
+              </span>
+              <span style="display:block;margin:13px 0 0;font-size:15px;color:#33456b;"><strong style="color:#8a6d1f;">제출 기한</strong>&nbsp;&nbsp;11월 13일 24시까지</span>
+              <span class="go" style="display:inline-block;margin-top:15px;padding:8px 18px;border-radius:999px;background:#0a2a63;color:#ffffff;font-size:14px;font-weight:700;">제출하기&nbsp;→</span>
+            </a>
+
+            <a class="form-card" href="https://docs.google.com/forms/d/e/1FAIpQLSeA66QDRBb1apdvEFR-sqYQxgEzEkAb2RFnKbXRlimeGIWMkA/viewform" target="_blank" rel="noopener" style="flex:1 1 300px;display:block;text-decoration:none;background:#f7f9fd;border:1.5px solid #dbe2ef;border-radius:14px;padding:20px 22px;box-shadow:0 3px 10px rgba(10,42,99,0.05);">
+              <span style="display:flex;align-items:center;gap:12px;">
+                <span style="flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#0a2a63;color:#d9b45b;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;">C</span>
+                <span style="font-size:18.5px;font-weight:800;color:#0a2a63;letter-spacing:-0.02em;">연구보고서 승인</span>
+              </span>
+              <span style="display:block;margin:13px 0 0;font-size:15px;color:#33456b;"><strong style="color:#8a6d1f;">제출 기한</strong>&nbsp;&nbsp;11월 13일 24시까지</span>
+              <span class="go" style="display:inline-block;margin-top:15px;padding:8px 18px;border-radius:999px;background:#0a2a63;color:#ffffff;font-size:14px;font-weight:700;">제출하기&nbsp;→</span>
+            </a>
+
+            <a class="form-card" href="https://docs.google.com/forms/d/e/1FAIpQLSf_y0-Vx-SrgRQNhnxI1illSEHXEMR7fhihvZyXmMXT2Bsi3A/viewform" target="_blank" rel="noopener" style="flex:1 1 300px;display:block;text-decoration:none;background:#f7f9fd;border:1.5px solid #dbe2ef;border-radius:14px;padding:20px 22px;box-shadow:0 3px 10px rgba(10,42,99,0.05);">
+              <span style="display:flex;align-items:center;gap:12px;">
+                <span style="flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#0a2a63;color:#d9b45b;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;">D</span>
+                <span style="font-size:18.5px;font-weight:800;color:#0a2a63;letter-spacing:-0.02em;">최종 확인</span>
+              </span>
+              <span style="display:block;margin:13px 0 0;font-size:15px;color:#33456b;"><strong style="color:#8a6d1f;">제출 기간</strong>&nbsp;&nbsp;12월 11일 ~ 1월 <span style="color:#5a6a86;">(세부 일정은 별도 공지)</span></span>
+              <span class="go" style="display:inline-block;margin-top:15px;padding:8px 18px;border-radius:999px;background:#0a2a63;color:#ffffff;font-size:14px;font-weight:700;">제출하기&nbsp;→</span>
+            </a>
+          </div>
+
+          <!-- 제출 방법 -->
+          <h2 style="margin:36px 0 18px;font-size:20px;font-weight:800;color:#0a2a63;letter-spacing:-0.02em;"><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:#d9b45b;margin-right:9px;vertical-align:2px;"></span>제출 방법</h2>
+
+          <ol style="list-style:none;margin:0;padding:0;">
+            <li style="display:flex;gap:15px;padding:0 0 18px;">
+              <span style="flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#0a2a63;color:#ffffff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;">1</span>
+              <span style="flex:1;font-size:16px;padding-top:3px;">교수님 서명(전자서명 가능)을 받은 서류를 <strong style="color:#0a2a63;">PDF</strong>로 준비해 주십시오.</span>
+            </li>
+            <li style="display:flex;gap:15px;padding:0 0 18px;">
+              <span style="flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#0a2a63;color:#ffffff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;">2</span>
+              <span style="flex:1;font-size:16px;padding-top:3px;">파일명은 <strong style="color:#0a2a63;">학번_성명_서류명.pdf</strong> 형식으로 만들어 주십시오.<br><span style="display:inline-block;margin-top:7px;padding:5px 12px;background:#eef2f9;border:1px solid #dbe2ef;border-radius:8px;font-size:14px;color:#33456b;">예) 202612345_홍길동_논문제출승인서.pdf</span></span>
+            </li>
+            <li style="display:flex;gap:15px;padding:0 0 18px;">
+              <span style="flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#0a2a63;color:#ffffff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;">3</span>
+              <span style="flex:1;font-size:16px;padding-top:3px;">구글 계정(개인 Gmail 가능)으로 로그인한 뒤, 해당 단계 폼에 접속해 정보를 입력하고 PDF를 업로드해 주십시오. 파일은 <strong style="color:#0a2a63;">PDF만, 1개, 10MB까지</strong> 업로드할 수 있습니다.</span>
+            </li>
+            <li style="display:flex;gap:15px;">
+              <span style="flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#d9b45b;color:#0a2a63;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;">4</span>
+              <span style="flex:1;font-size:16px;padding-top:3px;">제출이 완료되면 입력하신 이메일로 <strong style="color:#0a2a63;">응답 사본</strong>이 발송됩니다. 응답 사본을 받지 못하셨다면 제출이 완료되지 않은 것이니 다시 확인해 주십시오.</span>
+            </li>
+          </ol>
+
+          <!-- 유의 사항 -->
+          <div style="margin-top:34px;background:#fdf8ec;border:1.5px solid #ecd9a8;border-radius:14px;padding:22px 26px 20px;">
+            <h2 style="margin:0 0 12px;font-size:18px;font-weight:800;color:#7a5c14;letter-spacing:-0.02em;">유의 사항</h2>
+            <ul style="margin:0;padding:0;list-style:none;font-size:15.5px;color:#4a3d1c;">
+              <li style="padding:0 0 9px 18px;text-indent:-18px;"><span style="color:#c39a35;font-weight:800;">·&nbsp;&nbsp;</span>마감 시각 이후에는 폼이 닫혀 제출할 수 없습니다.</li>
+              <li style="padding:0 0 9px 18px;text-indent:-18px;"><span style="color:#c39a35;font-weight:800;">·&nbsp;&nbsp;</span>서류 확인 후 보완이 필요한 경우 개별 안내드리며, 안내받은 기한 안에 재제출해 주시기 바랍니다.</li>
+              <li style="padding:0 0 9px 18px;text-indent:-18px;"><span style="color:#c39a35;font-weight:800;">·&nbsp;&nbsp;</span>지도비·심사비 입금확인증은 해당자만 제출해 주십시오. 입금자명은 “성명+지도비” 또는 “성명+심사비”로 해 주십시오.</li>
+              <li style="padding:0 0 0 18px;text-indent:-18px;"><span style="color:#c39a35;font-weight:800;">·&nbsp;&nbsp;</span>폼 제출이 어려운 경우 이메일(<a href="mailto:hufsgse@hufs.ac.kr" style="color:#0a2a63;font-weight:700;text-decoration:none;">hufsgse@hufs.ac.kr</a>) 또는 교학처 방문 제출도 가능합니다.</li>
             </ul>
-        `;
-    }
+          </div>
 
-    function bindGroup(id, setter) {
-        const group = document.getElementById(id);
-        group.addEventListener('click', (e) => {
-            const btn = e.target.closest('.opt-btn');
-            if (!btn) return;
-            group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            setter(btn.dataset.stage || btn.dataset.track);
-            render();
-        });
-    }
+          <!-- 문의 -->
+          <div style="margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0a2a63;border-radius:14px;padding:19px 26px;">
+            <span style="font-size:16px;font-weight:700;color:#ffffff;">문의&nbsp;&nbsp;<span style="font-weight:500;color:rgba(255,255,255,0.85);">교육대학원 교학처</span></span>
+            <a href="mailto:hufsgse@hufs.ac.kr" style="display:inline-block;padding:9px 20px;border-radius:999px;background:#d9b45b;color:#0a2a63;font-size:15px;font-weight:800;text-decoration:none;">hufsgse@hufs.ac.kr</a>
+          </div>
 
-    bindGroup('stageGroup', v => { stage = v; });
-    bindGroup('trackGroup', v => { track = v; });
-
-    function updateSubmitState() {
-        goSubmitBtn.disabled = !checks.every(c => c.checked);
-    }
-    checks.forEach(c => c.addEventListener('change', updateSubmitState));
-
-    goSubmitBtn.addEventListener('click', () => {
-        const url = DATA[track].formUrl;
-        if (url.startsWith('#TODO')) {
-            alert('기한 아님');
-            return;
-        }
-        window.open(url, '_blank', 'noopener');
-    });
-
-    render();
-</script>
-</body>
-</html>
+        </div>
+      </article>
